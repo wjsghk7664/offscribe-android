@@ -3,8 +3,9 @@
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 **公式ページ:** https://wjsghk7664.github.io/offscribe-android/  
-**プライバシーポリシー:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html  
-**リリース (APK ダウンロード):** https://github.com/wjsghk7664/offscribe-android/releases
+**Pro 買い切り版購入 (`$19.99` · APK 即時DL):** https://buy.polar.sh/polar_cl_MD9NWkJ4fLxyUWDKrVVYHZVRdcXG08xKK8KSt1SFnf2  
+**無料体験版 APK (10分まで無料):** https://github.com/wjsghk7664/offscribe-android/releases  
+**プライバシーポリシー:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html
 
 **OffScribe** は、音声ファイル・声紋特徴量・議事録テキストを外部クラウドへ **1バイトも送信せず**、Android 端末内だけで録音・話者分離・多言語文字起こしを完結させるローカルファーストの議事録スタジオです。
 

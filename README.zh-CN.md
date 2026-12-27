@@ -3,8 +3,9 @@
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 **官方主页:** https://wjsghk7664.github.io/offscribe-android/  
-**隐私政策:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html  
-**发布页 (APK 下载):** https://github.com/wjsghk7664/offscribe-android/releases
+**购买 Pro 一次性买断版 (`$19.99` · 即时下载 APK):** https://buy.polar.sh/polar_cl_MD9NWkJ4fLxyUWDKrVVYHZVRdcXG08xKK8KSt1SFnf2  
+**免费体验版 APK (10分钟内免费):** https://github.com/wjsghk7664/offscribe-android/releases  
+**隐私政策:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html
 
 **OffScribe** 是一款面向 Android 的本地优先录音与会议纪要工具，支持 **100% 端侧说话人分离 (Speaker Diarization) 与多语种语音识别**。所有音频、声纹特征与文字记录均保存在设备私有存储内，**向云端转写服务器上传 0 字节数据**。
 

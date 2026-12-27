@@ -3,8 +3,9 @@
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 **Website:** https://wjsghk7664.github.io/offscribe-android/  
-**Privacy Policy:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html  
-**Releases (APK):** https://github.com/wjsghk7664/offscribe-android/releases
+**Buy Pro (Lifetime Android APK · `$19.99`):** https://buy.polar.sh/polar_cl_MD9NWkJ4fLxyUWDKrVVYHZVRdcXG08xKK8KSt1SFnf2  
+**Free APK Releases (10-min free):** https://github.com/wjsghk7664/offscribe-android/releases  
+**Privacy Policy:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html
 
 **OffScribe** is a local-first Android voice recorder and transcription studio with **on-device speaker diarization**. Audio recordings, voiceprints, and transcripts stay strictly inside your phone's private storage with **0 bytes uploaded to cloud transcription servers**.
 

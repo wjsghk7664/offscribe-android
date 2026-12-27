@@ -3,8 +3,9 @@
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 **공식 페이지:** https://wjsghk7664.github.io/offscribe-android/  
-**개인정보 처리방침:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html  
-**릴리즈 (APK 다운로드):** https://github.com/wjsghk7664/offscribe-android/releases
+**Pro 평생 소장판 구매 (`$19.99`, APK 즉시 다운로드):** https://buy.polar.sh/polar_cl_MD9NWkJ4fLxyUWDKrVVYHZVRdcXG08xKK8KSt1SFnf2  
+**무료 체험판 APK (10분 무료):** https://github.com/wjsghk7664/offscribe-android/releases  
+**개인정보 처리방침:** https://wjsghk7664.github.io/offscribe-android/privacy-policy.html
 
 **오프스크라이브(OffScribe)**는 외부 클라우드 서버 업로드 없이 스마트폰 기기 내부에서만 동작하는 **로컬 우선(Local-First) 안드로이드 음성 녹음·전사·화자분리 스튜디오**입니다. 녹음 파일, 성문(화자 임베딩), 회의록 텍스트가 기기 밖으로 단 **0바이트**도 전송되지 않습니다.
 

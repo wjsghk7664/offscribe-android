@@ -105,8 +105,9 @@
           Keep NDA meetings, legal notes, interviews, and call recordings strictly on your Android phone. Runs Pyannote 3.0 speaker separation and SenseVoice-Small Int8 locally with 0 bytes uploaded.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" id="cta-free" href="https://github.com/wjsghk7664/offscribe-android/releases">Download Free APK (10-min free benchmark)</a>
-          <a class="btn btn-outline" id="cta-privacy" href="privacy-policy.html">Privacy Policy (0 Bytes Uploaded)</a>
+          <a class="btn btn-primary" id="cta-pro" href="https://buy.polar.sh/polar_cl_MD9NWkJ4fLxyUWDKrVVYHZVRdcXG08xKK8KSt1SFnf2">Buy OffScribe Pro · $19.99 (Lifetime APK)</a>
+          <a class="btn btn-outline" id="cta-free" href="https://github.com/wjsghk7664/offscribe-android/releases">Download Free APK (10-min free)</a>
+          <a class="btn btn-outline" id="cta-privacy" href="privacy-policy.html">Privacy Policy (0B)</a>
         </div>
       </div>
       <div class="hero-phone">
@@ -177,8 +178,9 @@
         kicker: "AIRPLANE-SAFE · 0 BYTES UPLOADED · ANDROID",
         headline: "100% Offline AI Transcription<br>&amp; On-Device Speaker Diarization",
         subtitle: "Keep NDA meetings, legal notes, interviews, and call recordings strictly on your Android phone. Runs Pyannote 3.0 speaker separation and SenseVoice-Small Int8 locally with 0 bytes uploaded.",
-        ctaFree: "Download Free APK (10-min free benchmark)",
-        ctaPrivacy: "Privacy Policy (0 Bytes Uploaded)",
+        ctaPro: "Buy OffScribe Pro · $19.99 (Lifetime APK)",
+        ctaFree: "Download Free APK (10-min free)",
+        ctaPrivacy: "Privacy Policy (0B)",
         m1: "Full Airplane Mode after 1-time model install",
         m2: "27.3s KO+EN 2-speaker WAV in ~7.1s on Pixel 9",
         m3: "Diarizer explicitly released before ASR loads",
@@ -207,8 +209,9 @@
         kicker: "비행기 모드 완결 · 클라우드 전송 0B · ANDROID",
         headline: "비행기 모드에서도 동작하는<br>100% 오프라인 AI 화자분리 녹음기",
         subtitle: "음성 파일·성문·회의록을 외부 서버에 단 1바이트도 올리지 않고, 스마트폰 안에서 Pyannote 3.0 화자분리와 SenseVoice-Small 다국어 전사를 직접 실행합니다.",
-        ctaFree: "무료 APK 다운로드 (10분 무료 실측)",
-        ctaPrivacy: "개인정보 처리방침 (0B 업로드)",
+        ctaPro: "오프스크라이브 Pro 평생소장 · $19.99 (APK 즉시 다운로드)",
+        ctaFree: "무료 APK 다운로드 (10분 무료)",
+        ctaPrivacy: "개인정보 처리방침 (0B)",
         m1: "모델 1회 설치 후 비행기 모드 완결",
         m2: "Pixel 9 실측: 27.3초 한·영 2인 오디오 약 7.1초 완료",
         m3: "화자분리 즉시 해제 후 ASR 순차 로드",
@@ -237,8 +240,9 @@
         kicker: "機内モード対応 · クラウド送信 0B · ANDROID",
         headline: "機内モードで完結する<br>100%オフラインAI文字起こし＆話者分離",
         subtitle: "音声ファイルや議事録をクラウドへ1バイトも送信せず、Android端末内だけでPyannote 3.0話者分離とSenseVoice-Small多言語文字起こしを実行します。",
-        ctaFree: "無料APKをダウンロード (10分まで無料)",
-        ctaPrivacy: "プライバシーポリシー (送信 0B)",
+        ctaPro: "OffScribe Pro 買い切り · $19.99 (APK 即時DL)",
+        ctaFree: "無料APKダウンロード (10分無料)",
+        ctaPrivacy: "プライバシーポリシー (0B)",
         m1: "初回モデル取得後は機内モード完結",
         m2: "Pixel 9実測: 27.3秒の2名音声を約7.1秒で処理",
         m3: "話者分離を解放してからASRを読み込む2段階設計",
@@ -267,8 +271,9 @@
         kicker: "飞行模式可用 · 云端上传 0B · ANDROID",
         headline: "飞行模式可用的<br>100% 离线 AI 语音转写与端侧说话人分离",
         subtitle: "音频、声纹与纪要严格保存在本机，向云端上传 0 字节。端侧直接运行 Pyannote 3.0 说话人分离与 SenseVoice-Small 多语种识别。",
-        ctaFree: "下载免费 APK (10 分钟内永久免费)",
-        ctaPrivacy: "隐私政策 (零上传声明)",
+        ctaPro: "购买 OffScribe Pro 买断版 · $19.99 (即时下载 APK)",
+        ctaFree: "免费 APK 下载 (10分钟免费)",
+        ctaPrivacy: "隐私政策 (0B)",
         m1: "首次下载模型后全程飞行模式运行",
         m2: "Pixel 9 实测: 27.3 秒双人音频约 7.1 秒完成",
         m3: "分离阶段释放内存后再加载 ASR 模型",
@@ -304,6 +309,7 @@
       document.getElementById("kicker").textContent = c.kicker;
       document.getElementById("headline").innerHTML = c.headline;
       document.getElementById("subtitle").textContent = c.subtitle;
+      document.getElementById("cta-pro").textContent = c.ctaPro;
       document.getElementById("cta-free").textContent = c.ctaFree;
       document.getElementById("cta-privacy").textContent = c.ctaPrivacy;
       document.getElementById("m1").textContent = c.m1;
