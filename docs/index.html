@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OffScribe · 100% Offline AI Transcription &amp; Speaker Diarization for Android</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --surface: #1a1d22;
+      --well: #22262e;
+      --line: #2e343f;
+      --ink: #ebeef2;
+      --muted: #9aa3b0;
+      --orange: #f06428;
+      --verdigris: #4ab5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", "Malgun Gothic", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .top-rule { height: 3px; background: var(--orange); width: 100%; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .kicker { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--orange); font-weight: 700; }
+    .lang-btns { display: flex; gap: 6px; }
+    .lang-btns button {
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+      padding: 6px 11px; border-radius: 4px; cursor: pointer; font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+    }
+    .lang-btns button.active { border-color: var(--orange); color: var(--orange); background: rgba(240,100,40,0.12); }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; margin-bottom: 48px; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.15; letter-spacing: -0.03em; margin: 12px 0 16px; }
+    .sub { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px;
+      padding: 13px 20px; border-radius: 6px; transition: transform 140ms ease;
+    }
+    .btn:hover { transform: translateY(1px); }
+    .btn-primary { background: var(--orange); color: var(--bg); }
+    .btn-outline { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+      border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 48px;
+    }
+    @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric { background: var(--surface); padding: 18px; }
+    .m-label { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); }
+    .m-val { font-family: ui-monospace, Consolas, monospace; font-size: 24px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .m-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .accent-v { color: var(--verdigris); }
+    .accent-o { color: var(--orange); }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    @media (max-width: 720px) { .shots { grid-template-columns: 1fr; } }
+    .shot-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .shot-card img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
+    .shot-cap { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); margin-top: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+    .panel h3 { margin: 0 0 10px; font-size: 16px; }
+    .panel ul { margin: 0; padding-left: 18px; color: #cfd5de; font-size: 14px; }
+    .panel li { margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--verdigris); text-decoration: none; }
+    .hero-phone {
+      background: #1c2026; border: 1.5px solid #353d4b; border-radius: 24px; padding: 10px;
+      max-width: 310px; margin: 0 auto; box-shadow: 0 24px 54px rgba(0,0,0,0.55);
+    }
+    .hero-phone img { width: 100%; border-radius: 16px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="top-rule"></div>
+  <main class="wrap">
+    <nav>
+      <div class="brand"><span class="kicker">01 //</span> OffScribe</div>
+      <div class="lang-btns" role="group" aria-label="Language switcher">
+        <button data-lang="en">EN</button>
+        <button data-lang="ko">KO</button>
+        <button data-lang="ja">JA</button>
+        <button data-lang="zh">ZH-CN</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="kicker" id="kicker">AIRPLANE-SAFE · 0 BYTES UPLOADED · ANDROID</div>
+        <h1 id="headline">100% Offline AI Transcription<br>&amp; On-Device Speaker Diarization</h1>
+        <p class="sub" id="subtitle">
+          Keep NDA meetings, legal notes, interviews, and call recordings strictly on your Android phone. Runs Pyannote 3.0 speaker separation and SenseVoice-Small Int8 locally with 0 bytes uploaded.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="cta-free" href="https://github.com/wjsghk7664/offscribe-android/releases">Download Free APK (10-min free benchmark)</a>
+          <a class="btn btn-outline" id="cta-privacy" href="privacy-policy.html">Privacy Policy (0 Bytes Uploaded)</a>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <img src="real-device-qa/03_pixel9_live_diarization_ko_en.png" alt="OffScribe live Pixel 9 on-device diarization screenshot" />
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric">
+        <div class="m-label">CLOUD UPLOADED</div>
+        <div class="m-val accent-v">0 B</div>
+        <div class="m-sub" id="m1">Full Airplane Mode after 1-time model install</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">PIXEL 9 MEASURED RTF</div>
+        <div class="m-val accent-o">0.26x</div>
+        <div class="m-sub" id="m2">27.3s KO+EN 2-speaker WAV in ~7.1s on Pixel 9</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">PEAK RAM (2-STAGE)</div>
+        <div class="m-val">316 MB</div>
+        <div class="m-sub" id="m3">Diarizer explicitly released before ASR loads</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">LANGUAGES (INT8)</div>
+        <div class="m-val">5 LANG</div>
+        <div class="m-sub" id="m4">KO · EN · JA · ZH · YUE code-switching</div>
+      </div>
+    </section>
+
+    <section class="shots">
+      <div class="shot-card">
+        <img src="real-device-qa/01_pixel9_record.png" alt="Pixel 9 Live Record Deck" />
+        <div class="shot-cap" id="cap1">01 // PIXEL 9 ANDROID 16 · STANDBY RECORD DECK</div>
+      </div>
+      <div class="shot-card">
+        <img src="real-device-qa/02_pixel9_models_installed.png" alt="Pixel 9 Installed ONNX Models" />
+        <div class="shot-cap" id="cap2">02 // 4 LOCAL ONNX MODELS · 268.3 MB ON DISK</div>
+      </div>
+      <div class="shot-card">
+        <img src="real-device-qa/03_pixel9_live_diarization_ko_en.png" alt="Pixel 9 Live KO+EN Diarization" />
+        <div class="shot-cap" id="cap3">03 // PIXEL 9 REAL RUN · 2 SPK · RTF 0.26x · 316 MB RAM</div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h3 id="f1-title">Built for Confidential Audio &amp; Call Folders</h3>
+        <ul id="f1-list"></ul>
+      </div>
+      <div class="panel">
+        <h3 id="f2-title">Transparent Pricing (No Cloud Meter)</h3>
+        <ul id="f2-list"></ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>OFFSCRIBE · ROOFLINE LAB · io.rooflinelab.offscribe / .pro</span>
+      <span><a href="privacy-policy.html">Privacy Policy (EN / KO / JA / ZH-CN)</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        htmlLang: "en",
+        title: "OffScribe · 100% Offline AI Transcription & Speaker Diarization for Android",
+        kicker: "AIRPLANE-SAFE · 0 BYTES UPLOADED · ANDROID",
+        headline: "100% Offline AI Transcription<br>&amp; On-Device Speaker Diarization",
+        subtitle: "Keep NDA meetings, legal notes, interviews, and call recordings strictly on your Android phone. Runs Pyannote 3.0 speaker separation and SenseVoice-Small Int8 locally with 0 bytes uploaded.",
+        ctaFree: "Download Free APK (10-min free benchmark)",
+        ctaPrivacy: "Privacy Policy (0 Bytes Uploaded)",
+        m1: "Full Airplane Mode after 1-time model install",
+        m2: "27.3s KO+EN 2-speaker WAV in ~7.1s on Pixel 9",
+        m3: "Diarizer explicitly released before ASR loads",
+        m4: "KO · EN · JA · ZH · YUE code-switching",
+        cap1: "01 // PIXEL 9 ANDROID 16 · STANDBY RECORD DECK",
+        cap2: "02 // 4 LOCAL ONNX MODELS · 268.3 MB ON DISK",
+        cap3: "03 // PIXEL 9 REAL RUN · 2 SPK · RTF 0.26x · 316 MB RAM",
+        f1Title: "Built for Confidential Audio & Call Folders",
+        f1Items: [
+          "NDA meetings, legal, medical, counseling, and field reporting: 0 bytes sent to external servers",
+          "Android SAF folder link (such as Recordings/Call) with one-tap 2-speaker separation preset",
+          "Dedicated microphone and dataSync Foreground Services protect screen-off recording and long jobs",
+          "Export print-ready A4 PDF reports, Markdown (.md), SRT subtitles, and Plain Text (.txt)"
+        ],
+        f2Title: "Transparent Pricing (No Cloud Meter)",
+        f2Items: [
+          "<strong>Free Tier (Forever):</strong> Full on-device diarization &amp; transcription up to 10 minutes per file + TXT export",
+          "<strong>Pro Edition (One-Time Lifetime):</strong> Unlimited audio duration + A4 PDF / Markdown / SRT exports",
+          "<strong>Offline License Verification:</strong> Local ECDSA P-256 signature verification unlocks Pro even in Airplane Mode",
+          "<strong>No Server Dependency:</strong> Runs strictly on your phone's CPU with no account or token cap"
+        ]
+      },
+      ko: {
+        htmlLang: "ko",
+        title: "오프스크라이브 · 100% 오프라인 AI 화자분리 음성전사 (Android)",
+        kicker: "비행기 모드 완결 · 클라우드 전송 0B · ANDROID",
+        headline: "비행기 모드에서도 동작하는<br>100% 오프라인 AI 화자분리 녹음기",
+        subtitle: "음성 파일·성문·회의록을 외부 서버에 단 1바이트도 올리지 않고, 스마트폰 안에서 Pyannote 3.0 화자분리와 SenseVoice-Small 다국어 전사를 직접 실행합니다.",
+        ctaFree: "무료 APK 다운로드 (10분 무료 실측)",
+        ctaPrivacy: "개인정보 처리방침 (0B 업로드)",
+        m1: "모델 1회 설치 후 비행기 모드 완결",
+        m2: "Pixel 9 실측: 27.3초 한·영 2인 오디오 약 7.1초 완료",
+        m3: "화자분리 즉시 해제 후 ASR 순차 로드",
+        m4: "KO · EN · JA · ZH · YUE 코드스위칭",
+        cap1: "01 // PIXEL 9 ANDROID 16 · 녹음 대기 데크",
+        cap2: "02 // 로컬 ONNX 모델 4종 · 디스크 268.3 MB",
+        cap3: "03 // PIXEL 9 실기 검증 · 2인 화자분리 · RTF 0.26x · 316 MB",
+        f1Title: "보안·전문 직군 & 갤럭시 통화녹음 특화",
+        f1Items: [
+          "NDA 회의·법률·의료·상담·취재 녹취: 외부 서버 전송 0바이트",
+          "Android SAF 기반 통화녹음 폴더(Recordings/Call) 연결 및 원터치 2인 화자분리",
+          "화면 꺼짐·앱 전환에도 끊기지 않는 Foreground Service 녹음·변환 보호",
+          "A4 인쇄용 PDF 보고서 · 마크다운(.md) · SRT 자막 · TXT 오프라인 내보내기"
+        ],
+        f2Title: "투명한 가격 정책 (서버비·구독 피로 없음)",
+        f2Items: [
+          "<strong>무료판 (영구 무료):</strong> 파일당 10분 이하 화자분리·전사 + TXT 내보내기",
+          "<strong>Pro 평생 소장 (일회성):</strong> 장시간 무제한 변환 + PDF/마크다운/SRT 내보내기",
+          "<strong>오프라인 라이선스 키:</strong> 로컬 ECDSA P-256 서명 검증으로 비행기 모드에서도 Pro 인증",
+          "<strong>계정·토큰 한도 없음:</strong> 내 스마트폰 연산으로 영구 사용"
+        ]
+      },
+      ja: {
+        htmlLang: "ja",
+        title: "OffScribe · 100% オフライン AI 文字起こし＆話者分離 (Android)",
+        kicker: "機内モード対応 · クラウド送信 0B · ANDROID",
+        headline: "機内モードで完結する<br>100%オフラインAI文字起こし＆話者分離",
+        subtitle: "音声ファイルや議事録をクラウドへ1バイトも送信せず、Android端末内だけでPyannote 3.0話者分離とSenseVoice-Small多言語文字起こしを実行します。",
+        ctaFree: "無料APKをダウンロード (10分まで無料)",
+        ctaPrivacy: "プライバシーポリシー (送信 0B)",
+        m1: "初回モデル取得後は機内モード完結",
+        m2: "Pixel 9実測: 27.3秒の2名音声を約7.1秒で処理",
+        m3: "話者分離を解放してからASRを読み込む2段階設計",
+        m4: "JA · KO · EN · ZH · YUE 混在認識対応",
+        cap1: "01 // PIXEL 9 ANDROID 16 · 録音スタンバイ画面",
+        cap2: "02 // ローカル ONNX 4モデル · ディスク 268.3 MB",
+        cap3: "03 // PIXEL 9 実機計測 · 2名分離 · RTF 0.26x · 316 MB",
+        f1Title: "機密会議・取材・通話録音フォルダに対応",
+        f1Items: [
+          "NDA会議・法務・医療・取材の音声データを外部サーバーへ一切送信しません (0B)",
+          "Android SAF 経由で指定フォルダ (Recordings/Call 等) を連携し2名プリセットで変換",
+          "Foreground Service と WakeLock により画面オフ時も長時間録音・変換を継続",
+          "A4 PDF レポート・Markdown (.md)・SRT 字幕・TXT のローカル書き出し対応"
+        ],
+        f2Title: "明確な料金体系（クラウド従量課金なし）",
+        f2Items: [
+          "<strong>永続無料枠:</strong> 1ファイル10分以内の話者分離・文字起こし＋TXT書き出し",
+          "<strong>Pro 買い切り版:</strong> 録音・読込時間の制限解除＋A4 PDF/Markdown/SRT書き出し",
+          "<strong>オフライン認証キー:</strong> ローカル ECDSA P-256 署名検証により機内モードでもPro解除可能",
+          "<strong>アカウント不要:</strong> 端末内処理のみで完結し月間分数上限なし"
+        ]
+      },
+      zh: {
+        htmlLang: "zh-CN",
+        title: "OffScribe · 100% 离线 AI 语音转写与端侧说话人分离 (Android)",
+        kicker: "飞行模式可用 · 云端上传 0B · ANDROID",
+        headline: "飞行模式可用的<br>100% 离线 AI 语音转写与端侧说话人分离",
+        subtitle: "音频、声纹与纪要严格保存在本机，向云端上传 0 字节。端侧直接运行 Pyannote 3.0 说话人分离与 SenseVoice-Small 多语种识别。",
+        ctaFree: "下载免费 APK (10 分钟内永久免费)",
+        ctaPrivacy: "隐私政策 (零上传声明)",
+        m1: "首次下载模型后全程飞行模式运行",
+        m2: "Pixel 9 实测: 27.3 秒双人音频约 7.1 秒完成",
+        m3: "分离阶段释放内存后再加载 ASR 模型",
+        m4: "支持中 · 韩 · 英 · 日 · 粤语混合识别",
+        cap1: "01 // PIXEL 9 ANDROID 16 · 录音待机面板",
+        cap2: "02 // 本地 4 个 ONNX 模型 · 磁盘占用 268.3 MB",
+        cap3: "03 // PIXEL 9 实机实测 · 2 人分离 · RTF 0.26x · 316 MB",
+        f1Title: "面向保密会议与通话录音目录",
+        f1Items: [
+          "NDA 会议、法律、医疗、访谈与调研音频零上传至外部服务器 (0 字节)",
+          "基于 Android SAF 授权访问录音目录 (如 Recordings/Call)，一键套用双人分离预设",
+          "专用前台服务与唤醒锁保护锁屏录音和长时间本地转写不被中断",
+          "本地导出 A4 PDF 报告、Markdown (.md)、SRT 字幕与纯文本 (.txt)"
+        ],
+        f2Title: "透明定价（无云端时长计费）",
+        f2Items: [
+          "<strong>永久免费档:</strong> 单文件 10 分钟以内完整端侧说话人分离与转写 + TXT 导出",
+          "<strong>Pro 一次性买断版:</strong> 解除时长限制 + 解锁 A4 PDF / Markdown / SRT 导出",
+          "<strong>离线激活校验:</strong> 本机 ECDSA P-256 验签，飞行模式下同样可完成 Pro 解锁",
+          "<strong>无需账号与额度:</strong> 依托手机本地算力长期离线运行"
+        ]
+      }
+    };
+
+    function applyLang(lang) {
+      const key = copy[lang] ? lang : "en";
+      const c = copy[key];
+      document.documentElement.lang = c.htmlLang;
+      document.title = c.title;
+      document.querySelectorAll(".lang-btns button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === key);
+      });
+      document.getElementById("kicker").textContent = c.kicker;
+      document.getElementById("headline").innerHTML = c.headline;
+      document.getElementById("subtitle").textContent = c.subtitle;
+      document.getElementById("cta-free").textContent = c.ctaFree;
+      document.getElementById("cta-privacy").textContent = c.ctaPrivacy;
+      document.getElementById("m1").textContent = c.m1;
+      document.getElementById("m2").textContent = c.m2;
+      document.getElementById("m3").textContent = c.m3;
+      document.getElementById("m4").textContent = c.m4;
+      document.getElementById("cap1").textContent = c.cap1;
+      document.getElementById("cap2").textContent = c.cap2;
+      document.getElementById("cap3").textContent = c.cap3;
+      document.getElementById("f1-title").textContent = c.f1Title;
+      document.getElementById("f1-list").innerHTML = c.f1Items.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("f2-title").textContent = c.f2Title;
+      document.getElementById("f2-list").innerHTML = c.f2Items.map(i => `<li>${i}</li>`).join("");
+    }
+
+    document.querySelectorAll(".lang-btns button").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    const paramLang = new URLSearchParams(window.location.search).get("lang");
+    const navLang = (navigator.language || "en").toLowerCase();
+    const initialLang = paramLang || (navLang.startsWith("ko") ? "ko" : navLang.startsWith("ja") ? "ja" : navLang.startsWith("zh") ? "zh" : "en");
+    applyLang(initialLang);
+  </script>
+</body>
+</html>
